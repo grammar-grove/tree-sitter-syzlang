@@ -1,0 +1,254 @@
+====================
+Includes and defines
+====================
+
+include <linux/toy.h>
+incdir <drivers/toy>
+define TOY_SIZE	sizeof(struct toy)
+define TOY_MASK (1 << 4)
+
+---
+
+(source_file
+  (include)
+  (incdir)
+  (define
+    (identifier)
+    (define_arg))
+  (define
+    (identifier)
+    (define_arg)))
+
+===================
+Resources and flags
+===================
+
+resource fd_toy[fd]: -1, 0
+resource toy_vm$x1[int32]
+toy_flags = TOY_A, TOY_B, 0x10
+toy_mode$auto = TOY_C
+
+---
+
+(source_file
+  (resource_definition
+    (identifier)
+    (type
+      (identifier))
+    (constant
+      (number_literal))
+    (constant
+      (number_literal)))
+  (resource_definition
+    (identifier)
+    (variant)
+    (type
+      (builtin_type)))
+  (flag_definition
+    (identifier)
+    (constant
+      (identifier))
+    (constant
+      (identifier))
+    (constant
+      (number_literal)))
+  (flag_definition
+    (identifier)
+    (variant)
+    (constant
+      (identifier))))
+
+========
+Syscalls
+========
+
+openat$toy(fd const[AT_FDCWD], file ptr[in, string["/dev/toy"]], flags flags[toy_flags]) fd_toy
+ioctl$TOY_GET(fd fd_toy, arg ptr[out, int32]) (timeout[10], no_squash)
+
+---
+
+(source_file
+  (syscall_definition
+    (identifier)
+    (variant)
+    (syscall_parameters
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier))))))
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier))))
+          (type_option
+            (type
+              (builtin_type)
+              (type_option
+                (colon_separated_option
+                  (constant
+                    (string_literal))))))))
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier)))))))
+    (type
+      (identifier)))
+  (syscall_definition
+    (identifier)
+    (variant)
+    (syscall_parameters
+      (syscall_parameter
+        (identifier)
+        (type
+          (identifier)))
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier))))
+          (type_option
+            (type
+              (builtin_type))))))
+    (syscall_attributes
+      (syscall_attribute
+        (constant
+          (number_literal)))
+      (syscall_attribute
+        (identifier)))))
+
+==================
+Structs and unions
+==================
+
+toy_req {
+	size	len[data, int32]
+	data	array[int8]	(in)
+} [packed, align[4]]
+
+toy_arg [
+	num	int64:3
+	text	stringnoz
+] [varlen]
+
+---
+
+(source_file
+  (struct_definition
+    (identifier)
+    (struct_field
+      (identifier)
+      (type
+        (builtin_type)
+        (type_option
+          (colon_separated_option
+            (constant
+              (identifier))))
+        (type_option
+          (type
+            (builtin_type)))))
+    (struct_field
+      (identifier)
+      (type
+        (builtin_type)
+        (type_option
+          (type
+            (builtin_type))))
+      (struct_field_attributes
+        (struct_field_attribute)))
+    (struct_attributes
+      (struct_attribute)
+      (struct_attribute
+        (constant
+          (number_literal)))))
+  (union_definition
+    (identifier)
+    (union_field
+      (identifier)
+      (type
+        (builtin_type)
+        (constant
+          (number_literal))))
+    (union_field
+      (identifier)
+      (type
+        (builtin_type)))
+    (union_attributes
+      (union_attribute))))
+
+==========================
+Type aliases and templates
+==========================
+
+type toy_id int32[0:100, 4]
+type toy_opt[T] [
+	val	T
+	none	void
+] [varlen]
+type toy_attr[TYPE] {
+	type	const[TYPE, int16]
+}
+meta arches["amd64"]
+
+---
+
+(source_file
+  (type_definition
+    (identifier)
+    (type
+      (builtin_type)
+      (type_option
+        (colon_separated_option
+          (constant
+            (number_literal))
+          (constant
+            (number_literal))))
+      (type_option
+        (colon_separated_option
+          (constant
+            (number_literal))))))
+  (type_definition
+    (identifier)
+    (identifier)
+    (union_field
+      (identifier)
+      (type
+        (identifier)))
+    (union_field
+      (identifier)
+      (type
+        (builtin_type)))
+    (union_attributes
+      (union_attribute)))
+  (type_definition
+    (identifier)
+    (identifier)
+    (struct_field
+      (identifier)
+      (type
+        (builtin_type)
+        (type_option
+          (colon_separated_option
+            (constant
+              (identifier))))
+        (type_option
+          (type
+            (builtin_type))))))
+  (meta_definition
+    (identifier)
+    (constant
+      (string_literal))))

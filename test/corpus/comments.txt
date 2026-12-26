@@ -1,0 +1,36 @@
+==========================
+Comments and continuations
+==========================
+
+# header
+
+resource fd_toy[fd] # trailing
+
+# last
+
+---
+
+(source_file
+  (comment)
+  (resource_definition
+    (identifier)
+    (type
+      (identifier)))
+  (comment)
+  (comment))
+
+================
+No final newline
+================
+
+toy_flags = 1, 2
+
+---
+
+(source_file
+  (flag_definition
+    (identifier)
+    (constant
+      (number_literal))
+    (constant
+      (number_literal))))

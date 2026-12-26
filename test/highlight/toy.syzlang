@@ -1,0 +1,17 @@
+# toy driver
+# <- comment
+
+resource fd_toy[fd]
+# <- keyword
+
+toy_req {
+  size    int32
+# ^ property
+#         ^ type.builtin
+}
+
+openat$toy(mode flags[toy_flags]) fd_toy
+# <- function
+#          ^ variable.parameter
+#               ^ type.builtin
+#                                 ^ type

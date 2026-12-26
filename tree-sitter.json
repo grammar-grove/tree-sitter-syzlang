@@ -6,10 +6,9 @@
       "camelcase": "Syzlang",
       "scope": "source.syzlang",
       "path": ".",
-      "file-types": [
-        "syzlang"
-      ],
-      "injection-regex": "^syzlang$"
+      "file-types": ["syzlang"],
+      "injection-regex": "^syzlang$",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {

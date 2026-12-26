@@ -1,0 +1,87 @@
+==================
+Conditional fields
+==================
+
+toy {
+	mode	int32
+	extra	int32	(if[value[mode] & TOY_X == TOY_Y || value[toy:mode] != 0])
+}
+
+---
+
+(source_file
+  (struct_definition
+    (identifier)
+    (struct_field
+      (identifier)
+      (type
+        (builtin_type)))
+    (struct_field
+      (identifier)
+      (type
+        (builtin_type))
+      (struct_field_attributes
+        (struct_field_attribute
+          (condition
+            (binary_expression
+              (binary_expression
+                (binary_expression
+                  (value_expression
+                    (path
+                      (identifier)))
+                  (constant
+                    (identifier)))
+                (constant
+                  (identifier)))
+              (binary_expression
+                (value_expression
+                  (path
+                    (identifier)
+                    (identifier)))
+                (constant
+                  (number_literal))))))))))
+
+============================
+Variants inside type options
+============================
+
+f$auto(a ptr[in, msg$auto[TOY_A, policy$auto]], b len[a:size])
+
+---
+
+(source_file
+  (syscall_definition
+    (identifier)
+    (variant)
+    (syscall_parameters
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier))))
+          (type_option
+            (type
+              (identifier)
+              (variant)
+              (type_option
+                (colon_separated_option
+                  (constant
+                    (identifier))))
+              (type_option
+                (colon_separated_option
+                  (constant
+                    (identifier))
+                  (variant)))))))
+      (syscall_parameter
+        (identifier)
+        (type
+          (builtin_type)
+          (type_option
+            (colon_separated_option
+              (constant
+                (identifier))
+              (constant
+                (identifier)))))))))
